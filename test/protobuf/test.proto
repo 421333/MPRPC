@@ -1,0 +1,66 @@
+syntax = "proto3";  // 声明了protobuf的版本
+
+package  fixbug; //声明了代码所在的包(对于c++来说是namespace)
+
+// 定义下面的选项，表示生成service服务类和rpc方法描述，默认是不生成的
+option cc_generic_services = true;
+
+message ResultCode{
+    int32 errcode = 1;
+    bytes errmsg = 2; 
+}
+
+
+// 定义登录消息类型  name pwd
+message LoginRequest
+{
+    string name = 1;  //建议将string替换成bytes，避免protobuf还要进行string->bytes的转换
+    string pwd = 2 ;
+}
+
+// 定义登录响应消息类型
+message LoginReponse{
+//    int32 errcode = 1;
+//    string errmsg = 2;
+    ResultCode result = 1;
+    bool success = 2;
+}
+
+
+
+message GetFriendListsRequest
+{
+    uint32 userid = 1;
+}
+
+message User
+{
+    bytes name = 1;
+    uint32 age = 2;
+    enum Sex
+    {
+        MAN = 0;
+        WOMAN = 1;
+    }
+    Sex sex = 3;
+}
+
+message GetFriendListsResponse
+{
+
+//    int32 errcode = 1;
+//    string errmsg = 2;
+    ResultCode result = 1;
+    repeated User friend_list = 2;  //定义一个列表类型
+}
+
+// 在protobuf中怎么定义描述rpc方法的类型 - service
+service UserServiceRpc
+{
+    rpc Login(LoginRequest) returns(LoginReponse);
+    rpc GetFriendList(GetFriendListsRequest) returns(GetFriendListsResponse);
+}
+
+
+// 编译
+// protoc test.proto --cpp_out=.

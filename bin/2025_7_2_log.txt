@@ -1,0 +1,6 @@
+16:31:39 => [INFO]service_name: FriendServiceRpc
+16:31:39 => [INFO]method_name: GetFriendList
+16:52:34 => [INFO]service_name: FriendServiceRpc
+16:52:34 => [INFO]method_name: GetFriendList
+16:57:10 => [INFO]service_name: FriendServiceRpc
+16:57:10 => [INFO]method_name: GetFriendList
